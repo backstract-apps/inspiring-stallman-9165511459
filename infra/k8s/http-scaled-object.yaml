@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: inspiring-stallman-9165511459-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-c33089-coll-ee1b19522b1143e5ad68b5ebd190724b/ # e.g. /infallible-naveen-... inspiring-stallman-9165511459/
+  scaleTargetRef:
+    name: inspiring-stallman-9165511459-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: inspiring-stallman-9165511459-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
